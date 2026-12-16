@@ -58,6 +58,19 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 18px}
  <button class="btn" type="submit">ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಪ್ರಕಟಿಸಿ</button>
  <div class="muted">ನಿಮ್ಮ ಪ್ರಕಟಣೆ ಈ ಸಾಧನದ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ. ಎಲ್ಲರಿಗೂ ಕಾಣುವಂತೆ ಮಾಡಲು ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸುರಕ್ಷಿತ ಸರ್ವರ್ ಮತ್ತು ಖಾತೆ ವ್ಯವಸ್ಥೆ ಸೇರಿಸಬೇಕು.</div>
 </form></div>
+ 
+<h2>👨‍🌾 ರೈತರ ಖಾತೆ | Farmer Account</h2>
+<div class="panel">
+  <form id="registerForm">
+    <input id="fullName" required placeholder="ನಿಮ್ಮ ಹೆಸರು / Full name">
+    <input id="email" type="email" required placeholder="Email address">
+    <input id="password" type="password" minlength="8" required placeholder="Password (minimum 8 characters)">
+    <button class="btn" type="submit">Register / ನೋಂದಣಿ</button>
+  </form>
+  <p id="accountMessage" class="muted"></p>
+  <p id="memberCount" class="muted">Registered farmers: Loading...</p>
+</div>
+
 <h2 id="farmerHelpHeading">📚 ಇನ್ನಷ್ಟು ರೈತ ಸಹಾಯ</h2>
 <div class="grid">
  <div class="tile"><span class="emoji">🌧️</span><b>ಮಳೆ ಮತ್ತು ಬೆಳೆ ಮುನ್ಸೂಚನೆ</b><p class="muted">ಬಿತ್ತನೆ ಮತ್ತು ಕೊಯ್ಲಿಗೆ ಮುನ್ನ ಹವಾಮಾನ ಗಮನಿಸಿ.</p></div>
@@ -78,6 +91,15 @@ const sample=[
  {name:"ಹಾಲು",cat:"dairy",price:42,unit:"ಲೀಟರ್",loc:"ಚಿಕ್ಕಮಗಳೂರು",details:"ಮಾದರಿ ಬೆಲೆ"}
 ];
 let chosen="all";
+ 
+const SUPABASE_URL = "https://ifmxyhwnmfjckupsnnps.supabase.co";
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 const labels={kn:{heroTitle:"ರೈತರಿಗಾಗಿ ಎಲ್ಲವೂ ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ",heroText:"ಬೆಳೆಗಳನ್ನು ಖರೀದಿಸಿ ಮತ್ತು ಮಾರಾಟ ಮಾಡಿ. ಮಾರುಕಟ್ಟೆ ಮಾಹಿತಿ, ಹವಾಮಾನ, ಮಣ್ಣು, ಬೀಜಗಳು ಮತ್ತು ಕೃಷಿ ಸಹಾಯವನ್ನು ಒಂದೇ ವೇದಿಕೆಯಲ್ಲಿ ಪಡೆಯಿರಿ.",weatherHeading:"🌦️ ಹವಾಮಾನ",servicesHeading:"🌱 ರೈತರಿಗೆ ಉಪಯುಕ್ತ ಸೇವೆಗಳು",marketHeading:"🛒 ಖರೀದಿ ಮತ್ತು ಮಾರಾಟ ಮಾರುಕಟ್ಟೆ",sellHeading:"➕ ನಿಮ್ಮ ಉತ್ಪನ್ನವನ್ನು ಪ್ರಕಟಿಸಿ",farmerHelpHeading:"📚 ಇನ್ನಷ್ಟು ರೈತ ಸಹಾಯ",search:"ಉತ್ಪನ್ನ ಅಥವಾ ಸ್ಥಳ ಹುಡುಕಿ…",weatherBtn:"ಹವಾಮಾನ ಪರಿಶೀಲಿಸಿ",all:"ಎಲ್ಲವನ್ನೂ ನೋಡಿ",notice:"ಗಮನಿಸಿ: ಇಲ್ಲಿ ತೋರಿಸಿರುವ ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು ಮಾದರಿ ಮಾಹಿತಿಯಾಗಿವೆ; ಇವು ನೈಜ ಅಥವಾ ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರಗಳಲ್ಲ."},
 hi:{heroTitle:"किसानों के लिए सब कुछ एक ही जगह",heroText:"फसलें खरीदें और बेचें। मौसम, मंडी भाव, मिट्टी, बीज और खेती की सहायता एक ही मंच पर पाएं।",weatherHeading:"🌦️ मौसम",servicesHeading:"🌱 किसान सेवाएँ",marketHeading:"🛒 खरीदें और बेचें",sellHeading:"➕ अपना उत्पाद सूचीबद्ध करें",farmerHelpHeading:"📚 किसान सहायता",search:"उत्पाद या स्थान खोजें…",weatherBtn:"मौसम देखें",all:"सभी देखें",notice:"ध्यान दें: यहाँ दिखाए गए बाजार भाव केवल नमूने हैं, वास्तविक या आज के भाव नहीं।"},
 en:{heroTitle:"Everything farmers need in one place",heroText:"Buy and sell crops. Find weather, market information, soil guidance, seeds and farming support on one platform.",weatherHeading:"🌦️ Weather",servicesHeading:"🌱 Farmer Services",marketHeading:"🛒 Buy & Sell Marketplace",sellHeading:"➕ List Your Product",farmerHelpHeading:"📚 More Farmer Support",search:"Search product or location…",weatherBtn:"Check Weather",all:"Show All",notice:"Note: Market prices shown here are sample values, not live or current market rates."}};
@@ -95,6 +117,46 @@ document.getElementById("search").addEventListener("input",render);
 document.getElementById("sellForm").addEventListener("submit",e=>{e.preventDefault();let a=JSON.parse(localStorage.getItem("mmListings")||"[]");a.unshift({name:itemName.value,cat:itemCategory.value,price:itemPrice.value,unit:itemUnit.value,loc:itemLocation.value,phone:itemPhone.value,details:itemDetails.value});localStorage.setItem("mmListings",JSON.stringify(a));e.target.reset();chosen="all";render();alert("ನಿಮ್ಮ ಪಟ್ಟಿ ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ!");});
 document.getElementById("language").addEventListener("change",e=>{let t=labels[e.target.value];for(let k of ["heroTitle","heroText","weatherHeading","servicesHeading","marketHeading","sellHeading","farmerHelpHeading"])document.getElementById(k).textContent=t[k];document.getElementById("search").placeholder=t.search;document.getElementById("weatherBtn").textContent=t.weatherBtn;document.getElementById("allBtn").textContent=t.all;document.getElementById("demoNotice").textContent=t.notice;});
 document.getElementById("weatherBtn").onclick=()=>{const place=document.getElementById("weatherPlace"),temp=document.getElementById("weatherTemp"),desc=document.getElementById("weatherDesc");if(!navigator.geolocation){desc.textContent="ಈ ಸಾಧನದಲ್ಲಿ ಸ್ಥಳ ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ.";return;}place.textContent="ಸ್ಥಳ ಹುಡುಕಲಾಗುತ್ತಿದೆ…";navigator.geolocation.getCurrentPosition(async p=>{try{let u=`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m`;let r=await fetch(u),d=await r.json();temp.textContent=Math.round(d.current.temperature_2m)+"°C";desc.textContent=`ಆರ್ದ್ರತೆ ${d.current.relative_humidity_2m}% · ಮಳೆ ${d.current.precipitation} mm · ಗಾಳಿ ${d.current.wind_speed_10m} km/h`;place.textContent="ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಥಳದ ಹವಾಮಾನ";}catch(e){desc.textContent="ಹವಾಮಾನ ಪಡೆಯಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."; }},()=>{desc.textContent="ಹವಾಮಾನಕ್ಕಾಗಿ ಸ್ಥಳ ಅನುಮತಿ ನೀಡಿ.";});};
+
+// Farmer registration
+document.getElementById("registerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const message = document.getElementById("accountMessage");
+  message.textContent = "Registering...";
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: document.getElementById("email").value,
+    password: document.getElementById("password").value,
+    options: {
+      data: {
+        full_name: document.getElementById("fullName").value
+      }
+    }
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = data.session
+    ? "Registration successful! Welcome to Mannina Mathu."
+    : "Registration received! Check your email to confirm your account.";
+});
+
+// Real registered farmer count
+async function updateMemberCount() {
+  const { data, error } = await supabaseClient.rpc("get_member_count");
+
+  document.getElementById("memberCount").textContent = error
+    ? "Member count temporarily unavailable."
+    : "Registered farmers: " + data;
+}
+
+updateMemberCount();
+
 render();
 </script>
+ src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </body></html>
