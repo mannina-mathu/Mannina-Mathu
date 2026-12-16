@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#174b32">
+<title>ಮಣ್ಣಿನ ಮಾತು | Mannina Mathu</title>
+<style>
+:root{--green:#174b32;--green2:#26734b;--lime:#e8f3d8;--cream:#f7f8f1;--ink:#203128;--muted:#64746a;--line:#e2e9df}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Kannada",sans-serif;background:var(--cream);color:var(--ink)}
+header{background:linear-gradient(120deg,#123d2a,#26734b);color:white;padding:18px max(18px,calc((100% - 1100px)/2)) 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:22px;font-weight:850;letter-spacing:.2px}.brand small{display:block;font-size:12px;font-weight:500;opacity:.85;letter-spacing:1px}
+select,input,textarea,button{font:inherit}select{border:1px solid #ffffff66;background:#fff;color:#174b32;border-radius:10px;padding:9px}
+.hero{padding:30px 0 12px;max-width:1100px;margin:auto}.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:0 0 10px}.hero p{max-width:700px;line-height:1.6;margin:0;color:#e4f1e8}
+main{max-width:1100px;margin:0 auto;padding:18px}.notice{background:#fff8df;border:1px solid #f1dfa0;padding:12px 14px;border-radius:12px;font-size:13px;color:#67531d;margin:4px 0 18px}
+h2{font-size:21px;margin:22px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.tile,.panel,.listing{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 3px 12px #183d2810}
+.tile{cursor:pointer;text-align:left;color:var(--ink);min-height:104px}.tile .emoji{font-size:27px;display:block;margin-bottom:7px}.tile b{font-size:14px}.tile.active{border:2px solid var(--green2);background:var(--lime)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.search{flex:1;min-width:180px;padding:12px;border:1px solid var(--line);border-radius:11px;background:white}
+.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--green2);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#e8f1e8;color:var(--green)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.listing .tag{font-size:11px;background:var(--lime);color:var(--green);padding:4px 8px;border-radius:20px;display:inline-block}.listing h3{margin:9px 0 5px;font-size:17px}.price{font-size:20px;font-weight:850;color:var(--green)}.muted{font-size:13px;color:var(--muted);line-height:1.5}
+.panel{margin-top:12px}.panel h3{margin:0 0 8px}.weather{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.temp{font-size:34px;font-weight:850;color:var(--green)}
+form{display:grid;gap:10px}form input,form select,form textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff}form textarea{min-height:75px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 18px}
+@media(min-width:700px){.hero{padding-left:0;padding-right:0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">🌾 ಮಣ್ಣಿನ ಮಾತು <small>MANNINA MATHU · FARMERS MARKETPLACE</small></div>
+ <select id="language" aria-label="Language"><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option><option value="en">English</option></select></div>
+ <div class="hero"><h1 id="heroTitle">ರೈತರಿಗಾಗಿ ಎಲ್ಲವೂ ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ</h1><p id="heroText">ಬೆಳೆಗಳನ್ನು ಖರೀದಿಸಿ ಮತ್ತು ಮಾರಾಟ ಮಾಡಿ. ಮಾರುಕಟ್ಟೆ ಮಾಹಿತಿ, ಹವಾಮಾನ, ಮಣ್ಣು, ಬೀಜಗಳು ಮತ್ತು ಕೃಷಿ ಸಹಾಯವನ್ನು ಒಂದೇ ವೇದಿಕೆಯಲ್ಲಿ ಪಡೆಯಿರಿ.</p></div>
+</header>
+<main>
+<div class="notice" id="demoNotice">ಗಮನಿಸಿ: ಇಲ್ಲಿ ತೋರಿಸಿರುವ ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು ಮಾದರಿ ಮಾಹಿತಿಯಾಗಿವೆ; ಇವು ನೈಜ ಅಥವಾ ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರಗಳಲ್ಲ.</div>
+<h2 id="weatherHeading">🌦️ ಹವಾಮಾನ</h2>
+<div class="panel weather"><div><div id="weatherPlace" class="muted">ನಿಮ್ಮ ಸ್ಥಳದ ಹವಾಮಾನ ತಿಳಿಯಿರಿ</div><div id="weatherTemp" class="temp">--°C</div><div id="weatherDesc" class="muted">ಸ್ಥಳ ಅನುಮತಿ ನೀಡಿ ಅಥವಾ ಹವಾಮಾನ ಪರಿಶೀಲಿಸಿ</div></div><button class="btn" id="weatherBtn">ಹವಾಮಾನ ಪರಿಶೀಲಿಸಿ</button></div>
+<h2 id="servicesHeading">🌱 ರೈತರಿಗೆ ಉಪಯುಕ್ತ ಸೇವೆಗಳು</h2>
+<div class="grid" id="serviceGrid">
+ <button class="tile" data-cat="crops"><span class="emoji">🌾</span><b>ಬೆಳೆಗಳು ಮತ್ತು ಧಾನ್ಯಗಳು</b></button>
+ <button class="tile" data-cat="vegetables"><span class="emoji">🥕</span><b>ಹಣ್ಣು ಮತ್ತು ತರಕಾರಿಗಳು</b></button>
+ <button class="tile" data-cat="livestock"><span class="emoji">🐄</span><b>ಜಾನುವಾರುಗಳು</b></button>
+ <button class="tile" data-cat="seeds"><span class="emoji">🌱</span><b>ಬೀಜ ಮತ್ತು ಗೊಬ್ಬರ</b></button>
+ <button class="tile" data-cat="equipment"><span class="emoji">🚜</span><b>ಟ್ರ್ಯಾಕ್ಟರ್ ಮತ್ತು ಯಂತ್ರಗಳು</b></button>
+ <button class="tile" data-cat="dairy"><span class="emoji">🥛</span><b>ಹಾಲು ಮತ್ತು ಹೈನುಗಾರಿಕೆ</b></button>
+ <button class="tile" data-cat="soil"><span class="emoji">🧪</span><b>ಮಣ್ಣಿನ ಮಾಹಿತಿ</b></button>
+ <button class="tile" data-cat="help"><span class="emoji">🧑‍🌾</span><b>ಕೃಷಿ ಸಹಾಯ ಮತ್ತು ಯೋಜನೆಗಳು</b></button>
+</div>
+<h2 id="marketHeading">🛒 ಖರೀದಿ ಮತ್ತು ಮಾರಾಟ ಮಾರುಕಟ್ಟೆ</h2>
+<div class="row"><input class="search" id="search" placeholder="ಉತ್ಪನ್ನ ಅಥವಾ ಸ್ಥಳ ಹುಡುಕಿ…"><button class="btn" id="allBtn">ಎಲ್ಲವನ್ನೂ ನೋಡಿ</button></div>
+<div class="cards" id="listings" style="margin-top:12px"></div>
+<h2 id="sellHeading">➕ ನಿಮ್ಮ ಉತ್ಪನ್ನವನ್ನು ಪ್ರಕಟಿಸಿ</h2>
+<div class="panel"><form id="sellForm">
+ <input id="itemName" required placeholder="ಉತ್ಪನ್ನ / ಪ್ರಾಣಿ / ಯಂತ್ರದ ಹೆಸರು">
+ <select id="itemCategory"><option value="crops">ಬೆಳೆಗಳು</option><option value="vegetables">ಹಣ್ಣು ಮತ್ತು ತರಕಾರಿಗಳು</option><option value="livestock">ಜಾನುವಾರುಗಳು</option><option value="seeds">ಬೀಜ ಮತ್ತು ಗೊಬ್ಬರ</option><option value="equipment">ಯಂತ್ರಗಳು</option><option value="dairy">ಹೈನುಗಾರಿಕೆ</option><option value="other">ಇತರೆ</option></select>
+ <div class="row"><input id="itemPrice" required type="number" min="0" placeholder="ಬೆಲೆ (₹)"><input id="itemUnit" placeholder="ಘಟಕ (ಕೆಜಿ / ಕ್ವಿಂಟಲ್ / ಪ್ರತಿ ಪ್ರಾಣಿ)"></div>
+ <input id="itemLocation" required placeholder="ಗ್ರಾಮ / ಜಿಲ್ಲೆ / ರಾಜ್ಯ">
+ <input id="itemPhone" type="tel" placeholder="ಸಂಪರ್ಕ ದೂರವಾಣಿ ಸಂಖ್ಯೆ">
+ <textarea id="itemDetails" placeholder="ಉತ್ಪನ್ನದ ವಿವರಗಳು"></textarea>
+ <button class="btn" type="submit">ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಪ್ರಕಟಿಸಿ</button>
+ <div class="muted">ನಿಮ್ಮ ಪ್ರಕಟಣೆ ಈ ಸಾಧನದ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ. ಎಲ್ಲರಿಗೂ ಕಾಣುವಂತೆ ಮಾಡಲು ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸುರಕ್ಷಿತ ಸರ್ವರ್ ಮತ್ತು ಖಾತೆ ವ್ಯವಸ್ಥೆ ಸೇರಿಸಬೇಕು.</div>
+</form></div>
+<h2 id="farmerHelpHeading">📚 ಇನ್ನಷ್ಟು ರೈತ ಸಹಾಯ</h2>
+<div class="grid">
+ <div class="tile"><span class="emoji">🌧️</span><b>ಮಳೆ ಮತ್ತು ಬೆಳೆ ಮುನ್ಸೂಚನೆ</b><p class="muted">ಬಿತ್ತನೆ ಮತ್ತು ಕೊಯ್ಲಿಗೆ ಮುನ್ನ ಹವಾಮಾನ ಗಮನಿಸಿ.</p></div>
+ <div class="tile"><span class="emoji">🧫</span><b>ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ</b><p class="muted">ಮಣ್ಣಿನ pH ಮತ್ತು ಪೋಷಕಾಂಶಗಳ ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ.</p></div>
+ <div class="tile"><span class="emoji">🏛️</span><b>ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು</b><p class="muted">ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಮೂಲಗಳಿಂದ ಯೋಜನೆಗಳ ಮಾಹಿತಿ ಪರಿಶೀಲಿಸಿ.</p></div>
+ <div class="tile"><span class="emoji">🚚</span><b>ಸಾಗಣೆ ಮತ್ತು ಬಾಡಿಗೆ</b><p class="muted">ಕೃಷಿ ಉತ್ಪನ್ನ ಸಾಗಣೆ ಮತ್ತು ಯಂತ್ರ ಬಾಡಿಗೆ ಸೇವೆಗಳು.</p></div>
+</div>
+</main>
+<footer>ಮಣ್ಣಿನ ಮಾತು · ರೈತರ ಧ್ವನಿ, ರೈತರ ಮಾರುಕಟ್ಟೆ, ರೈತರ ಭವಿಷ್ಯ 🌱<br>ಮಾದರಿ ವೆಬ್‌ಸೈಟ್ — ನೈಜ ಬೆಲೆಗಳು ಮತ್ತು ಸೇವೆಗಳಿಗೆ ವಿಶ್ವಾಸಾರ್ಹ ಡೇಟಾ ಸಂಪರ್ಕ ಅಗತ್ಯ.</footer>
+<script>
+const sample=[
+ {name:"ಗೋಧಿ",cat:"crops",price:2600,unit:"ಕ್ವಿಂಟಲ್",loc:"ಕರ್ನಾಟಕ",details:"ಮಾದರಿ ಬೆಲೆ"},
+ {name:"ಟೊಮೇಟೊ",cat:"vegetables",price:28,unit:"ಕೆಜಿ",loc:"ಮೈಸೂರು",details:"ಮಾದರಿ ಬೆಲೆ"},
+ {name:"ಮುರು್ರಾ ಎಮ್ಮೆ",cat:"livestock",price:85000,unit:"ಪ್ರತಿ ಪ್ರಾಣಿ",loc:"ಮಂಡ್ಯ",details:"ಮಾದರಿ ಪಟ್ಟಿ"},
+ {name:"ಆಡು",cat:"livestock",price:12000,unit:"ಪ್ರತಿ ಪ್ರಾಣಿ",loc:"ಹಾಸನ",details:"ಮಾದರಿ ಪಟ್ಟಿ"},
+ {name:"ಬೀಜ ಪ್ಯಾಕ್",cat:"seeds",price:450,unit:"ಪ್ಯಾಕ್",loc:"ಬೆಂಗಳೂರು",details:"ಮಾದರಿ ಬೆಲೆ"},
+ {name:"ಬಳಸಿದ ಟ್ರ್ಯಾಕ್ಟರ್",cat:"equipment",price:325000,unit:"ಪ್ರತಿ ಯಂತ್ರ",loc:"ತುಮಕೂರು",details:"ಮಾದರಿ ಪಟ್ಟಿ"},
+ {name:"ಹಾಲು",cat:"dairy",price:42,unit:"ಲೀಟರ್",loc:"ಚಿಕ್ಕಮಗಳೂರು",details:"ಮಾದರಿ ಬೆಲೆ"}
+];
+let chosen="all";
+const labels={kn:{heroTitle:"ರೈತರಿಗಾಗಿ ಎಲ್ಲವೂ ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ",heroText:"ಬೆಳೆಗಳನ್ನು ಖರೀದಿಸಿ ಮತ್ತು ಮಾರಾಟ ಮಾಡಿ. ಮಾರುಕಟ್ಟೆ ಮಾಹಿತಿ, ಹವಾಮಾನ, ಮಣ್ಣು, ಬೀಜಗಳು ಮತ್ತು ಕೃಷಿ ಸಹಾಯವನ್ನು ಒಂದೇ ವೇದಿಕೆಯಲ್ಲಿ ಪಡೆಯಿರಿ.",weatherHeading:"🌦️ ಹವಾಮಾನ",servicesHeading:"🌱 ರೈತರಿಗೆ ಉಪಯುಕ್ತ ಸೇವೆಗಳು",marketHeading:"🛒 ಖರೀದಿ ಮತ್ತು ಮಾರಾಟ ಮಾರುಕಟ್ಟೆ",sellHeading:"➕ ನಿಮ್ಮ ಉತ್ಪನ್ನವನ್ನು ಪ್ರಕಟಿಸಿ",farmerHelpHeading:"📚 ಇನ್ನಷ್ಟು ರೈತ ಸಹಾಯ",search:"ಉತ್ಪನ್ನ ಅಥವಾ ಸ್ಥಳ ಹುಡುಕಿ…",weatherBtn:"ಹವಾಮಾನ ಪರಿಶೀಲಿಸಿ",all:"ಎಲ್ಲವನ್ನೂ ನೋಡಿ",notice:"ಗಮನಿಸಿ: ಇಲ್ಲಿ ತೋರಿಸಿರುವ ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು ಮಾದರಿ ಮಾಹಿತಿಯಾಗಿವೆ; ಇವು ನೈಜ ಅಥವಾ ಇಂದಿನ ಮಾರುಕಟ್ಟೆ ದರಗಳಲ್ಲ."},
+hi:{heroTitle:"किसानों के लिए सब कुछ एक ही जगह",heroText:"फसलें खरीदें और बेचें। मौसम, मंडी भाव, मिट्टी, बीज और खेती की सहायता एक ही मंच पर पाएं।",weatherHeading:"🌦️ मौसम",servicesHeading:"🌱 किसान सेवाएँ",marketHeading:"🛒 खरीदें और बेचें",sellHeading:"➕ अपना उत्पाद सूचीबद्ध करें",farmerHelpHeading:"📚 किसान सहायता",search:"उत्पाद या स्थान खोजें…",weatherBtn:"मौसम देखें",all:"सभी देखें",notice:"ध्यान दें: यहाँ दिखाए गए बाजार भाव केवल नमूने हैं, वास्तविक या आज के भाव नहीं।"},
+en:{heroTitle:"Everything farmers need in one place",heroText:"Buy and sell crops. Find weather, market information, soil guidance, seeds and farming support on one platform.",weatherHeading:"🌦️ Weather",servicesHeading:"🌱 Farmer Services",marketHeading:"🛒 Buy & Sell Marketplace",sellHeading:"➕ List Your Product",farmerHelpHeading:"📚 More Farmer Support",search:"Search product or location…",weatherBtn:"Check Weather",all:"Show All",notice:"Note: Market prices shown here are sample values, not live or current market rates."}};
+function render(){
+ const own=JSON.parse(localStorage.getItem("mmListings")||"[]");let data=[...own,...sample];
+ const q=document.getElementById("search").value.toLowerCase();
+ data=data.filter(x=>(chosen==="all"||x.cat===chosen)&&(`${x.name} ${x.loc} ${x.details}`).toLowerCase().includes(q));
+ document.getElementById("listings").innerHTML=data.map(x=>`<article class="listing"><span class="tag">${x.cat}</span><h3>${esc(x.name)}</h3><div class="price">₹${Number(x.price).toLocaleString("en-IN")}${x.unit?` / ${esc(x.unit)}`:""}</div><p class="muted">📍 ${esc(x.loc)}<br>${esc(x.details||"")}</p>${x.phone?`<a class="btn" style="display:inline-block;text-decoration:none" href="tel:${encodeURIComponent(x.phone)}">ಸಂಪರ್ಕಿಸಿ / Contact</a>`:""}</article>`).join("")||'<p class="muted">ಯಾವುದೇ ಪಟ್ಟಿ ಕಂಡುಬಂದಿಲ್ಲ.</p>';
+ document.querySelectorAll("[data-cat]").forEach(b=>b.classList.toggle("active",b.dataset.cat===chosen));
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{chosen=b.dataset.cat;render();document.getElementById("marketHeading").scrollIntoView({behavior:"smooth"});}));
+document.getElementById("allBtn").onclick=()=>{chosen="all";document.getElementById("search").value="";render();};
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("sellForm").addEventListener("submit",e=>{e.preventDefault();let a=JSON.parse(localStorage.getItem("mmListings")||"[]");a.unshift({name:itemName.value,cat:itemCategory.value,price:itemPrice.value,unit:itemUnit.value,loc:itemLocation.value,phone:itemPhone.value,details:itemDetails.value});localStorage.setItem("mmListings",JSON.stringify(a));e.target.reset();chosen="all";render();alert("ನಿಮ್ಮ ಪಟ್ಟಿ ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ!");});
+document.getElementById("language").addEventListener("change",e=>{let t=labels[e.target.value];for(let k of ["heroTitle","heroText","weatherHeading","servicesHeading","marketHeading","sellHeading","farmerHelpHeading"])document.getElementById(k).textContent=t[k];document.getElementById("search").placeholder=t.search;document.getElementById("weatherBtn").textContent=t.weatherBtn;document.getElementById("allBtn").textContent=t.all;document.getElementById("demoNotice").textContent=t.notice;});
+document.getElementById("weatherBtn").onclick=()=>{const place=document.getElementById("weatherPlace"),temp=document.getElementById("weatherTemp"),desc=document.getElementById("weatherDesc");if(!navigator.geolocation){desc.textContent="ಈ ಸಾಧನದಲ್ಲಿ ಸ್ಥಳ ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ.";return;}place.textContent="ಸ್ಥಳ ಹುಡುಕಲಾಗುತ್ತಿದೆ…";navigator.geolocation.getCurrentPosition(async p=>{try{let u=`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m`;let r=await fetch(u),d=await r.json();temp.textContent=Math.round(d.current.temperature_2m)+"°C";desc.textContent=`ಆರ್ದ್ರತೆ ${d.current.relative_humidity_2m}% · ಮಳೆ ${d.current.precipitation} mm · ಗಾಳಿ ${d.current.wind_speed_10m} km/h`;place.textContent="ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಥಳದ ಹವಾಮಾನ";}catch(e){desc.textContent="ಹವಾಮಾನ ಪಡೆಯಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."; }},()=>{desc.textContent="ಹವಾಮಾನಕ್ಕಾಗಿ ಸ್ಥಳ ಅನುಮತಿ ನೀಡಿ.";});};
+render();
+</script>
+</body></html>
